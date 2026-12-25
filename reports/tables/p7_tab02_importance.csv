@@ -1,0 +1,43 @@
+rank,feature,label,block,share_pct
+1,chol_status,Cholesterol status,clinical,18.28806
+2,_AGEG5YR,Age in five-year categories,base,13.019701
+3,is_female,Female (calculated sex),base,10.895491
+4,GENHLTH,General health,clinical,9.861893
+5,bp_treated,Blood pressure treatment,clinical,8.441576
+6,_SMOKER3,"Smoking status (1 = every day, 2 = some days, 3 = former, 4 = never)",clinical,5.126278
+7,CVDSTRK3,Ever diagnosed with a stroke,clinical,4.328423
+8,INCOME3,Income level,position,3.313778
+9,EMPLOY1,Employment status,position,3.0340123
+10,DIFFWALK,Difficulty walking or climbing stairs,clinical,2.3803008
+11,diabetes_status,Diabetes status,clinical,2.3693938
+12,EDUCA,Education level,position,2.1078165
+13,CHCCOPD3,"Ever told COPD, emphysema or chronic bronchitis",clinical,1.7831664
+14,DRNKANY6,Any alcoholic drink in past 30 days,clinical,1.7623717
+15,CHCKDNY2,Ever told kidney disease,clinical,1.6159278
+16,MARITAL,Marital status,position,1.5258385
+17,EMTSUPRT,How often get emotional support needed,psychological,1.0150563
+18,MEDCOST1,Could not afford to see doctor,hardship,1.0054977
+19,LSATISFY,Satisfaction with life,psychological,0.974192
+20,_BMI5,Body mass index,clinical,0.8809533
+21,_RFBING6,Binge drinker (calculated),clinical,0.80123734
+22,RENTHOM1,Own or rent home,position,0.7810416
+23,HAVARTH4,Told had arthritis,clinical,0.7533842
+24,PHYSHLTH,Days physical health not good,clinical,0.5986871
+25,SDHTRNSP,Lack of reliable transportation,hardship,0.5701359
+26,SDHSTRE1,How often felt stress,psychological,0.54178435
+27,DEAF,Deaf or serious difficulty hearing,clinical,0.51720047
+28,SDHBILLS,"Could not pay mortgage, rent or utility bills",hardship,0.38834292
+29,SDHUTILS,Utility shut-off threatened,hardship,0.23911873
+30,MENTHLTH,Days mental health not good,psychological,0.21753441
+31,SDHFOOD1,"Food did not last, no money for more",hardship,0.17809492
+32,SDLONELY,How often feel lonely,psychological,0.12645513
+33,CHCOCNC1,Ever told melanoma or other cancer,clinical,0.11187888
+34,SDHEMPLY,Lost employment or hours reduced,hardship,0.091387786
+35,ADDEPEV3,Ever told a depressive disorder,psychological,0.087420516
+36,DIFFDRES,Difficulty dressing or bathing,clinical,0.06969852
+37,BLIND,Blind or difficulty seeing,clinical,0.065561764
+38,_TOTINDA,No leisure-time physical activity (calculated),clinical,0.051195983
+39,ECIGNOW2,E-cigarette use,clinical,0.039777324
+40,FOODSTMP,Received food stamps (SNAP),hardship,0.025413647
+41,CHCSCNC1,Ever told skin cancer (not melanoma),clinical,0.014920766
+42,ASTHMA3,Ever told had asthma,clinical,0.0

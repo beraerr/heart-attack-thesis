@@ -1,0 +1,226 @@
+EXPORT FOR REVIEW - Phase 7
+
+=== Flag the top 10%, out-of-fold ===
+        model  flagged  found  all_heart_attacks  found_pct  flagged_with_heart_attack_pct
+         base    11208   1708               6248       27.3                           15.2
+ psychosocial    11208   2061               6248       33.0                           18.4
+     clinical    11208   2722               6248       43.6                           24.3
+     combined    11208   2733               6248       43.7                           24.4
+random choice    11208    625               6248       10.0                            5.6
+
+=== Feature importance, all 42 features ===
+ rank         feature                                                                label         block  share_pct
+    1     chol_status                                                   Cholesterol status      clinical  18.290001
+    2        _AGEG5YR                                          Age in five-year categories          base  13.020000
+    3       is_female                                              Female (calculated sex)          base  10.900000
+    4         GENHLTH                                                       General health      clinical   9.860000
+    5      bp_treated                                             Blood pressure treatment      clinical   8.440000
+    6        _SMOKER3 Smoking status (1 = every day, 2 = some days, 3 = former, 4 = never)      clinical   5.130000
+    7        CVDSTRK3                                         Ever diagnosed with a stroke      clinical   4.330000
+    8         INCOME3                                                         Income level      position   3.310000
+    9         EMPLOY1                                                    Employment status      position   3.030000
+   10        DIFFWALK                                Difficulty walking or climbing stairs      clinical   2.380000
+   11 diabetes_status                                                      Diabetes status      clinical   2.370000
+   12           EDUCA                                                      Education level      position   2.110000
+   13        CHCCOPD3                      Ever told COPD, emphysema or chronic bronchitis      clinical   1.780000
+   14        DRNKANY6                                  Any alcoholic drink in past 30 days      clinical   1.760000
+   15        CHCKDNY2                                             Ever told kidney disease      clinical   1.620000
+   16         MARITAL                                                       Marital status      position   1.530000
+   17        EMTSUPRT                               How often get emotional support needed psychological   1.020000
+   18        MEDCOST1                                       Could not afford to see doctor      hardship   1.010000
+   19        LSATISFY                                               Satisfaction with life psychological   0.970000
+   20           _BMI5                                                      Body mass index      clinical   0.880000
+   21        _RFBING6                                           Binge drinker (calculated)      clinical   0.800000
+   22        RENTHOM1                                                     Own or rent home      position   0.780000
+   23        HAVARTH4                                                   Told had arthritis      clinical   0.750000
+   24        PHYSHLTH                                        Days physical health not good      clinical   0.600000
+   25        SDHTRNSP                                      Lack of reliable transportation      hardship   0.570000
+   26        SDHSTRE1                                                How often felt stress psychological   0.540000
+   27            DEAF                                   Deaf or serious difficulty hearing      clinical   0.520000
+   28        SDHBILLS                        Could not pay mortgage, rent or utility bills      hardship   0.390000
+   29        SDHUTILS                                          Utility shut-off threatened      hardship   0.240000
+   30        MENTHLTH                                          Days mental health not good psychological   0.220000
+   31        SDHFOOD1                                 Food did not last, no money for more      hardship   0.180000
+   32        SDLONELY                                                How often feel lonely psychological   0.130000
+   33        CHCOCNC1                                   Ever told melanoma or other cancer      clinical   0.110000
+   34        SDHEMPLY                                     Lost employment or hours reduced      hardship   0.090000
+   35        ADDEPEV3                                      Ever told a depressive disorder psychological   0.090000
+   36        DIFFDRES                                       Difficulty dressing or bathing      clinical   0.070000
+   37           BLIND                                           Blind or difficulty seeing      clinical   0.070000
+   38        _TOTINDA                       No leisure-time physical activity (calculated)      clinical   0.050000
+   39        ECIGNOW2                                                      E-cigarette use      clinical   0.040000
+   40        FOODSTMP                                          Received food stamps (SNAP)      hardship   0.030000
+   41        CHCSCNC1                                 Ever told skin cancer (not melanoma)      clinical   0.010000
+   42         ASTHMA3                                                 Ever told had asthma      clinical   0.000000
+
+=== Importance by block ===
+                     sum  size
+block                         
+clinical       59.900002    22
+base           23.900000     2
+position       10.800000     5
+psychological   3.000000     6
+hardship        2.500000     7
+
+=== Feature importance when clinical answers are not given ===
+ rank   feature                                         label         block  share_pct
+    1  _AGEG5YR                   Age in five-year categories          base  30.440001
+    2 is_female                       Female (calculated sex)          base  18.299999
+    3   EMPLOY1                             Employment status      position  12.580000
+    4   INCOME3                                  Income level      position   7.340000
+    5     EDUCA                               Education level      position   7.110000
+    6  MENTHLTH                   Days mental health not good psychological   3.660000
+    7   MARITAL                                Marital status      position   2.820000
+    8  SDHFOOD1          Food did not last, no money for more      hardship   2.050000
+    9  LSATISFY                        Satisfaction with life psychological   2.020000
+   10  EMTSUPRT        How often get emotional support needed psychological   2.000000
+   11  MEDCOST1                Could not afford to see doctor      hardship   1.950000
+   12  SDHSTRE1                         How often felt stress psychological   1.650000
+   13  RENTHOM1                              Own or rent home      position   1.610000
+   14  SDHTRNSP               Lack of reliable transportation      hardship   1.460000
+   15  ADDEPEV3               Ever told a depressive disorder psychological   1.410000
+   16  SDHBILLS Could not pay mortgage, rent or utility bills      hardship   0.960000
+   17  FOODSTMP                   Received food stamps (SNAP)      hardship   0.930000
+   18  SDHUTILS                   Utility shut-off threatened      hardship   0.910000
+   19  SDLONELY                         How often feel lonely psychological   0.600000
+   20  SDHEMPLY              Lost employment or hours reduced      hardship   0.200000
+
+=== Odds ratios by adjustment step ===
+                      exposure                    adjusted_for  odds_ratio   lo   hi  n_exposed  mi_exposed
+    Always or usually stressed                     age and sex        2.34 2.15 2.54      11954         790
+    Always or usually stressed + income, education, work, home        1.66 1.52 1.81      11954         790
+    Always or usually stressed                     + lifestyle        1.51 1.38 1.64      11954         790
+    Always or usually stressed                      + diseases        1.31 1.20 1.44      11954         790
+    Always or usually stressed             + general condition        1.14 1.04 1.25      11954         790
+14+ days of poor mental health                     age and sex        2.38 2.21 2.56      13753        1047
+14+ days of poor mental health + income, education, work, home        1.70 1.58 1.84      13753        1047
+14+ days of poor mental health                     + lifestyle        1.53 1.42 1.66      13753        1047
+14+ days of poor mental health                      + diseases        1.33 1.22 1.44      13753        1047
+14+ days of poor mental health             + general condition        1.10 1.01 1.19      13753        1047
+          Depression diagnosis                     age and sex        1.82 1.71 1.94      23335        1522
+          Depression diagnosis + income, education, work, home        1.45 1.36 1.55      23335        1522
+          Depression diagnosis                     + lifestyle        1.32 1.24 1.41      23335        1522
+          Depression diagnosis                      + diseases        1.09 1.02 1.17      23335        1522
+          Depression diagnosis             + general condition        1.00 0.93 1.07      23335        1522
+      Always or usually lonely                     age and sex        2.33 2.11 2.57       5667         510
+      Always or usually lonely + income, education, work, home        1.52 1.37 1.68       5667         510
+      Always or usually lonely                     + lifestyle        1.41 1.27 1.57       5667         510
+      Always or usually lonely                      + diseases        1.24 1.11 1.38       5667         510
+      Always or usually lonely             + general condition        1.10 0.98 1.23       5667         510
+  Rarely or never gets support                     age and sex        1.55 1.42 1.70       7058         598
+  Rarely or never gets support + income, education, work, home        1.14 1.04 1.25       7058         598
+  Rarely or never gets support                     + lifestyle        1.09 0.99 1.19       7058         598
+  Rarely or never gets support                      + diseases        1.07 0.97 1.17       7058         598
+  Rarely or never gets support             + general condition        0.99 0.90 1.09       7058         598
+        Dissatisfied with life                     age and sex        2.06 1.86 2.29       5301         455
+        Dissatisfied with life + income, education, work, home        1.33 1.19 1.48       5301         455
+        Dissatisfied with life                     + lifestyle        1.19 1.06 1.33       5301         455
+        Dissatisfied with life                      + diseases        1.08 0.97 1.21       5301         455
+        Dissatisfied with life             + general condition        0.85 0.76 0.96       5301         455
+           Could not pay bills                     age and sex        2.81 2.57 3.07       8869         672
+           Could not pay bills + income, education, work, home        1.62 1.47 1.78       8869         672
+           Could not pay bills                     + lifestyle        1.52 1.38 1.68       8869         672
+           Could not pay bills                      + diseases        1.38 1.25 1.53       8869         672
+           Could not pay bills             + general condition        1.29 1.16 1.42       8869         672
+       Utility shut-off threat                     age and sex        2.65 2.40 2.93       6308         504
+       Utility shut-off threat + income, education, work, home        1.67 1.50 1.86       6308         504
+       Utility shut-off threat                     + lifestyle        1.55 1.39 1.72       6308         504
+       Utility shut-off threat                      + diseases        1.39 1.24 1.55       6308         504
+       Utility shut-off threat             + general condition        1.31 1.17 1.46       6308         504
+                  Food ran out                     age and sex        2.70 2.50 2.91      10973         988
+                  Food ran out + income, education, work, home        1.47 1.35 1.60      10973         988
+                  Food ran out                     + lifestyle        1.39 1.27 1.51      10973         988
+                  Food ran out                      + diseases        1.22 1.12 1.33      10973         988
+                  Food ran out             + general condition        1.15 1.05 1.25      10973         988
+          Received food stamps                     age and sex        2.65 2.44 2.87       9548         832
+          Received food stamps + income, education, work, home        1.17 1.06 1.29       9548         832
+          Received food stamps                     + lifestyle        1.13 1.02 1.24       9548         832
+          Received food stamps                      + diseases        1.00 0.90 1.11       9548         832
+          Received food stamps             + general condition        1.02 0.92 1.13       9548         832
+             Lost job or hours                     age and sex        1.29 1.16 1.45       8887         367
+             Lost job or hours + income, education, work, home        1.11 0.98 1.25       8887         367
+             Lost job or hours                     + lifestyle        1.10 0.98 1.24       8887         367
+             Lost job or hours                      + diseases        1.10 0.97 1.25       8887         367
+             Lost job or hours             + general condition        1.05 0.92 1.19       8887         367
+         No reliable transport                     age and sex        3.14 2.86 3.44       5860         604
+         No reliable transport + income, education, work, home        1.75 1.58 1.94       5860         604
+         No reliable transport                     + lifestyle        1.63 1.48 1.81       5860         604
+         No reliable transport                      + diseases        1.43 1.29 1.59       5860         604
+         No reliable transport             + general condition        1.29 1.16 1.44       5860         604
+     Could not afford a doctor                     age and sex        2.47 2.24 2.73       7523         512
+     Could not afford a doctor + income, education, work, home        1.68 1.52 1.87       7523         512
+     Could not afford a doctor                     + lifestyle        1.61 1.45 1.79       7523         512
+     Could not afford a doctor                      + diseases        1.54 1.38 1.72       7523         512
+     Could not afford a doctor             + general condition        1.36 1.22 1.52       7523         512
+
+=== Childhood adversity, odds ratios (n = 26,717) ===
+                              exposure                    adjusted_for  odds_ratio   lo   hi  n_exposed  mi_exposed
+4 or more kinds of childhood adversity                     age and sex        1.65 1.43 1.90       4640         266
+4 or more kinds of childhood adversity + income, education, work, home        1.40 1.21 1.62       4640         266
+4 or more kinds of childhood adversity                     + lifestyle        1.30 1.12 1.51       4640         266
+4 or more kinds of childhood adversity                      + diseases        1.23 1.06 1.44       4640         266
+4 or more kinds of childhood adversity             + general condition        1.17 1.00 1.37       4640         266
+
+=== Burden score, out-of-fold ===
+                 roc_auc  pr_auc  roc_auc_lo  roc_auc_hi  pr_auc_lo  pr_auc_hi
+base              0.7314  0.1236      0.7258      0.7372     0.1189     0.1284
+base+burden       0.7631  0.1451      0.7576      0.7684     0.1395     0.1513
+psychosocial      0.7814  0.1632      0.7762      0.7865     0.1569     0.1704
+clinical          0.8396  0.2483      0.8354      0.8438     0.2388     0.2586
+clinical+burden   0.8403  0.2477      0.8361      0.8445     0.2383     0.2586
+combined          0.8419  0.2528      0.8378      0.8461     0.2430     0.2636
+
+=== Burden score, differences ===
+          model       reference  metric   delta      lo     hi  ci_excludes_0  relative_pct
+    base+burden            base  pr_auc  0.0215  0.0173 0.0259           True       17.3795
+    base+burden            base roc_auc  0.0317  0.0281 0.0350           True        4.3326
+   psychosocial     base+burden  pr_auc  0.0182  0.0146 0.0221           True       12.5439
+   psychosocial     base+burden roc_auc  0.0182  0.0155 0.0211           True        2.3871
+clinical+burden        clinical  pr_auc -0.0006 -0.0026 0.0014          False       -0.2396
+clinical+burden        clinical roc_auc  0.0007  0.0002 0.0013           True        0.0857
+       combined clinical+burden  pr_auc  0.0050  0.0022 0.0078           True        2.0272
+       combined clinical+burden roc_auc  0.0016  0.0007 0.0025           True        0.1896
+
+=== Burden score, 2023 test set, differences ===
+          model       reference  metric   delta      lo     hi  ci_excludes_0  relative_pct
+    base+burden            base  pr_auc  0.0230  0.0151 0.0324           True       17.9415
+    base+burden            base roc_auc  0.0272  0.0203 0.0344           True        3.6865
+   psychosocial     base+burden  pr_auc  0.0171  0.0088 0.0249           True       11.3529
+   psychosocial     base+burden roc_auc  0.0216  0.0159 0.0271           True        2.8206
+clinical+burden        clinical  pr_auc  0.0025 -0.0014 0.0060          False        0.9451
+clinical+burden        clinical roc_auc  0.0006 -0.0005 0.0016          False        0.0652
+       combined clinical+burden  pr_auc -0.0033 -0.0087 0.0022          False       -1.2470
+       combined clinical+burden roc_auc  0.0010 -0.0006 0.0026          False        0.1236
+
+=== Heart attack rate by age and number of difficulties (5 = 5 or more) ===
+  age  level     n   mi   pct    lo    hi
+18-44    0.0 11558   49  0.42  0.32  0.56
+18-44    1.0  5927   38  0.64  0.47  0.88
+18-44    2.0  3284   37  1.13  0.82  1.55
+18-44    3.0  2189   24  1.10  0.74  1.63
+18-44    4.0  1460   20  1.37  0.89  2.11
+18-44    5.0  2923   87  2.98  2.42  3.66
+45-54    0.0  8560  124  1.45  1.22  1.72
+45-54    1.0  3576   75  2.10  1.68  2.62
+45-54    2.0  1786   70  3.92  3.11  4.92
+45-54    3.0  1125   43  3.82  2.85  5.11
+45-54    4.0   739   36  4.87  3.54  6.67
+45-54    5.0  1603  131  8.17  6.93  9.62
+55-64    0.0 12135  423  3.49  3.17  3.83
+55-64    1.0  4715  271  5.75  5.12  6.45
+55-64    2.0  2060  153  7.43  6.37  8.64
+55-64    3.0  1243   92  7.40  6.07  8.99
+55-64    4.0   823   82  9.96  8.10 12.20
+55-64    5.0  1705  256 15.01 13.40 16.79
+65-74    0.0 16367 1020  6.23  5.87  6.61
+65-74    1.0  5350  442  8.26  7.55  9.03
+65-74    2.0  1998  220 11.01  9.71 12.46
+65-74    3.0   994  124 12.47 10.56 14.67
+65-74    4.0   598   87 14.55 11.95 17.60
+65-74    5.0   855  155 18.13 15.69 20.85
+  75+    0.0 12694 1311 10.33  9.81 10.87
+  75+    1.0  3656  494 13.51 12.44 14.66
+  75+    2.0  1139  185 16.24 14.21 18.50
+  75+    3.0   509   89 17.49 14.43 21.03
+  75+    4.0   242   51 21.07 16.41 26.64
+  75+    5.0   262   59 22.52 17.88 27.95

@@ -1,0 +1,21 @@
+rank,feature,label,block,share_pct
+1,_AGEG5YR,Age in five-year categories,base,30.435411
+2,is_female,Female (calculated sex),base,18.296719
+3,EMPLOY1,Employment status,position,12.57566
+4,INCOME3,Income level,position,7.3365808
+5,EDUCA,Education level,position,7.1140823
+6,MENTHLTH,Days mental health not good,psychological,3.6589842
+7,MARITAL,Marital status,position,2.8242135
+8,SDHFOOD1,"Food did not last, no money for more",hardship,2.052277
+9,LSATISFY,Satisfaction with life,psychological,2.0214758
+10,EMTSUPRT,How often get emotional support needed,psychological,2.001536
+11,MEDCOST1,Could not afford to see doctor,hardship,1.9517831
+12,SDHSTRE1,How often felt stress,psychological,1.654607
+13,RENTHOM1,Own or rent home,position,1.6070948
+14,SDHTRNSP,Lack of reliable transportation,hardship,1.4551066
+15,ADDEPEV3,Ever told a depressive disorder,psychological,1.4103316
+16,SDHBILLS,"Could not pay mortgage, rent or utility bills",hardship,0.96414256
+17,FOODSTMP,Received food stamps (SNAP),hardship,0.9270357
+18,SDHUTILS,Utility shut-off threatened,hardship,0.91394144
+19,SDLONELY,How often feel lonely,psychological,0.6037425
+20,SDHEMPLY,Lost employment or hours reduced,hardship,0.19526954

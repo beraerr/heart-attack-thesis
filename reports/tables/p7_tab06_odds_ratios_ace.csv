@@ -1,0 +1,6 @@
+exposure,adjusted_for,odds_ratio,lo,hi,n_exposed,mi_exposed
+4 or more kinds of childhood adversity,age and sex,1.6463347627109504,1.4264111314179002,1.9001661521081061,4640,266
+4 or more kinds of childhood adversity,"+ income, education, work, home",1.400347577340101,1.2078050140720806,1.623584365452271,4640,266
+4 or more kinds of childhood adversity,+ lifestyle,1.2981528203089263,1.1172404024153324,1.5083600102832195,4640,266
+4 or more kinds of childhood adversity,+ diseases,1.2324334192871778,1.0551423900698993,1.4395138962005534,4640,266
+4 or more kinds of childhood adversity,+ general condition,1.1700894014197554,1.0005696866973453,1.3683296880939515,4640,266
