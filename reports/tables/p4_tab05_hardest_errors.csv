@@ -1,0 +1,23 @@
+group,feature,hardest,all_of_type
+FN (hardest 20),mean score,0.040775501262396575,0.3137850564138233
+FN (hardest 20),age group code (1 = 18–24 … 13 = 80+),3.5999999046325684,8.558558464050293
+FN (hardest 20),female (share),0.5,0.5670886039733887
+FN (hardest 20),GENHLTH (1 = excellent … 5 = poor),2.1500000953674316,2.5705208778381348
+FN (hardest 20),n_comorbidities,0.30000001192092896,1.1772152185440063
+FN (hardest 20),stroke (share),0.0,0.012658228166401386
+FN (hardest 20),diabetes (share),0.0,0.13231552162849872
+FN (hardest 20),hypertension (share),0.0,0.46683673469387754
+FN (hardest 20),"high cholesterol, told or treated (share)",0.0,0.5021097046413502
+FN (hardest 20),current smoker (share),0.0,0.10756972111553785
+FN (hardest 20),income < $25k (share of known),0.05555555555555555,0.11145996860282574
+FP (hardest 20),mean score,0.9600418299436569,0.6922162760679255
+FP (hardest 20),age group code (1 = 18–24 … 13 = 80+),10.449999809265137,10.580663681030273
+FP (hardest 20),female (share),0.0,0.42038246989250183
+FP (hardest 20),GENHLTH (1 = excellent … 5 = poor),4.900000095367432,3.2940585613250732
+FP (hardest 20),n_comorbidities,5.300000190734863,2.1196584701538086
+FP (hardest 20),stroke (share),1.0,0.12379352003335953
+FP (hardest 20),diabetes (share),0.9,0.3265618278284977
+FP (hardest 20),hypertension (share),1.0,0.7484433374844334
+FP (hardest 20),"high cholesterol, told or treated (share)",0.9473684210526315,0.8104060913705584
+FP (hardest 20),current smoker (share),0.3684210526315789,0.14804231212713692
+FP (hardest 20),income < $25k (share of known),0.4666666666666667,0.24397480925275525

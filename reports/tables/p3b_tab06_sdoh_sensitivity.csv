@@ -1,0 +1,3 @@
+model,reference,metric,delta,lo,hi,ci_excludes_0
+combined,combined_minus_sdoh,pr_auc,0.0011328177263486006,-0.0004671926604457185,0.0027075374170175024,False
+combined,combined_minus_sdoh,roc_auc,0.0003477177476141069,-2.5656635893961375e-05,0.0007633529530489513,False

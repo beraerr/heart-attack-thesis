@@ -1,0 +1,12 @@
+rule,2023,2024
+rows in (raw),433323,457670
+rows dropped: target = 7 (don't know),2314,2857
+rows dropped: target = 9 (refused),251,256
+rows dropped: target blank,3,2
+rows dropped: target total,2568,3115
+rows out (clean),430755,454555
+BMI < 12 set to NaN (values),0,0
+BMI > 80 set to NaN (values),80,100
+CHECKUP1 8 -> 5 (values),2720,2751
+CHILDREN stray 0 -> 0 (values),0,1
+columns out,62,58

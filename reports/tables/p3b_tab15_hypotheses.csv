@@ -1,0 +1,8 @@
+id,statement,measure,value,lo,hi,threshold,verdict
+H1,"COMBINED > CLINICAL on PR-AUC (XGBoost, OOF)",ΔPR-AUC,0.006071656691964078,0.004141666408241837,0.0077711845050227645,CI > 0,supported
+H2,"SOCIAL improves ROC-AUC over DEMO by > 0.02 (XGBoost, OOF)",ΔROC-AUC,0.05445369262289412,0.051926765844843244,0.056711055601073285,CI > +0.02,supported
+H3,"Boosted trees beat LR on PR-AUC (Phase 3A, 2023 test)",ΔPR-AUC,0.007681200877145633,0.004013145948632181,0.011333301790285289,CI > 0,supported
+H4,Rebalancing shifts recall/precision/accuracy but ROC-AUC by < 0.01,ΔROC-AUC (worst: xgb_smote_50),-0.0083414167085063,-0.009150536997528167,-0.007429971908209859,|CI| < 0.01; recall@0.5 range = 0.79 (≥ 0.20),supported
+H5,Test rebalancing / pre-split SMOTE inflate metrics,"PR-AUC inflation, min of (i), (ii)",0.564269509347923,,,"(i) +0.564, (ii) +0.741, both > 0",supported
+H6,ROC-AUC drop 2023 test → 2024 < 0.02 (COMMON),ROC-AUC(test) − ROC-AUC(2024),0.003926117783895733,-0.0012530786167976842,0.009510781497766414,CI < 0.02,supported
+H7,≤ 15 features keep ≥ 95% of full PR-AUC,PR-AUC(k=15) / PR-AUC(all),0.9806633115139651,0.9745878447723624,0.9863779450962916,CI ≥ 0.95 (compact k = 10),supported

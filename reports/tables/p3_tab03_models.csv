@@ -1,0 +1,6 @@
+key,model,imbalance_handling,train_positive_share,complexity_rank
+dummy,Dummy (prior),none; predicts the training prevalence,0.05444220032268923,0
+lr,Logistic regression,"class_weight=""balanced""",0.5,1
+rf,Random forest,"class_weight=""balanced_subsample"", max_samples=0.3",0.5,2
+xgb,XGBoost,"scale_pos_weight = n_neg / n_pos, tree_method=""hist""",0.5,3
+lgbm,LightGBM,scale_pos_weight = n_neg / n_pos,0.5,3

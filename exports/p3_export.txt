@@ -1,0 +1,63 @@
+EXPORT FOR REVIEW — Phase 3A (models, tuning, comparison, overfitting, selection)
+
+== 0. bp_status x bp_treated (train, dropna=False) ==
+bp_treated     0.0    1.0     2.0   NaN
+bp_status                              
+0.0         200169      0       0     0
+1.0           3173      0       0     0
+2.0              0  25219  114291   379
+NaN              0      0       0  1373
+
+== 1. Tuned params (best 3-fold CV PR-AUC on 100k subsample) ==
+Random forest (0.2676, 30 trials): n_estimators=291, max_depth=15, min_samples_leaf=23, max_features=0.2747
+XGBoost (0.2773, 30 trials): n_estimators=173, learning_rate=0.06859, max_depth=3, min_child_weight=34.38, subsample=0.9333, colsample_bytree=0.5894, reg_lambda=0.001902, reg_alpha=0.002394
+LightGBM (0.2787, 30 trials): n_estimators=437, learning_rate=0.01613, num_leaves=23, min_child_samples=117, subsample=0.7588, colsample_bytree=0.8033, reg_lambda=0.001496, reg_alpha=0.009224
+ensemble members: ['LightGBM', 'XGBoost']
+
+== 2. Comparison table (test set; threshold metrics at OOF Youden) ==
+               Model     ROC-AUC [95% CI]      PR-AUC [95% CI]  Recall  Specificity    F1  Bal.Acc  Accuracy  Brier  Brier (prior-corrected) Train time
+       Dummy (prior) 0.500 [0.500, 0.500] 0.054 [0.053, 0.056]   0.000        1.000 0.000    0.500     0.946 0.0515                   0.0515        0 s
+ Logistic regression 0.857 [0.852, 0.861] 0.263 [0.250, 0.275]   0.833        0.738 0.261    0.786     0.743 0.1608                   0.0454       14 s
+       Random forest 0.858 [0.853, 0.863] 0.260 [0.248, 0.273]   0.849        0.722 0.254    0.785     0.729 0.1087                   0.0466       76 s
+             XGBoost 0.860 [0.855, 0.865] 0.271 [0.258, 0.283]   0.832        0.743 0.264    0.787     0.747 0.1617                   0.0446        5 s
+            LightGBM 0.861 [0.857, 0.866] 0.269 [0.256, 0.282]   0.840        0.733 0.260    0.787     0.739 0.1614                   0.0447       11 s
+Soft-voting ensemble 0.861 [0.856, 0.866] 0.271 [0.257, 0.283]   0.844        0.732 0.259    0.788     0.738 0.1613                   0.0446       16 s
+
+== 3. Train / CV / test ==
+                       train         cv_mean            test        
+metric                pr_auc roc_auc  pr_auc roc_auc  pr_auc roc_auc
+model                                                               
+Dummy (prior)         0.0544  0.5000  0.0544  0.5000  0.0544  0.5000
+Logistic regression   0.2668  0.8545  0.2656  0.8532  0.2629  0.8567
+Random forest         0.3429  0.8961  0.2645  0.8536  0.2600  0.8582
+XGBoost               0.2775  0.8594  0.2717  0.8561  0.2706  0.8601
+LightGBM              0.2852  0.8666  0.2738  0.8572  0.2694  0.8614
+Soft-voting ensemble  0.2821  0.8635  0.2738  0.8570  0.2707  0.8611
+
+== 4. Paired bootstrap delta vs. LR (95% CI) ==
+   model  metric   delta      lo     hi  relative_pct
+      rf  pr_auc -0.0029 -0.0074 0.0020       -1.0998
+      rf roc_auc  0.0015 -0.0001 0.0033        0.1768
+     xgb  pr_auc  0.0077  0.0040 0.0113        2.9219
+     xgb roc_auc  0.0034  0.0022 0.0046        0.3965
+    lgbm  pr_auc  0.0065  0.0026 0.0101        2.4817
+    lgbm roc_auc  0.0047  0.0034 0.0061        0.5484
+ensemble  pr_auc  0.0078  0.0043 0.0112        2.9665
+ensemble roc_auc  0.0044  0.0032 0.0057        0.5161
+
+== 5. Selection ==
+          pr_auc  brier_pc  delta_pr_auc  delta_lo  delta_hi  indistinguishable  candidate  selected
+lr        0.2629    0.0454        0.0078    0.0043    0.0112              False      False     False
+rf        0.2600    0.0466        0.0107    0.0067    0.0144              False      False     False
+xgb       0.2706    0.0446        0.0001   -0.0010    0.0015               True      False      True
+lgbm      0.2694    0.0447        0.0013   -0.0000    0.0027               True      False     False
+ensemble  0.2707    0.0446           NaN       NaN       NaN              False       True     False
+SELECTED: XGBoost | best boosting (OOF): LightGBM
+
+== 6. OOF thresholds of the selected model ==
+
+Youden J       t = 0.5016 | test recall 0.832, specificity 0.743, precision 0.157
+max-F1         t = 0.7601 | test recall 0.483, specificity 0.921, precision 0.259
+
+recall ≥ 0.80  t = 0.5232 | test recall 0.815, specificity 0.758, precision 0.162
+

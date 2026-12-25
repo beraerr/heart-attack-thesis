@@ -1,0 +1,101 @@
+
+=== 0. Setup ===
+train n=344,604, prevalence=0.0544, folds = Phase 3A folds; XGB n_estimators=173, learning_rate=0.0686, max_depth=3, min_child_weight=34.4
+
+=== 1. Rebalancing sweep (OOF; Δ vs natural from paired bootstrap; shares 10% and 50% shown) ===
+setting            ROC               dROC [CI]     PR   Brier    BrPC  rec.5  pre.5  acc.5   recY   preY   accY
+xgb_natural     0.8560                     ref 0.2724  0.0447  0.0447  0.038  0.564  0.946  0.818  0.154  0.745
+xgb_rus_10      0.8561+0.0001 [-0.0001,+0.0003] 0.2724  0.0477  0.0447  0.139  0.424  0.943  0.818  0.155  0.747
+xgb_rus_50      0.8554-0.0006 [-0.0009,-0.0002] 0.2687  0.1638  0.0448  0.820  0.153  0.743  0.838  0.148  0.728
+xgb_smote_10    0.8559-0.0001 [-0.0005,+0.0002] 0.2714  0.0447  0.0462  0.026  0.579  0.946  0.820  0.154  0.745
+xgb_smote_50    0.8477-0.0083 [-0.0092,-0.0074] 0.2515  0.0470  0.0524  0.053  0.471  0.945  0.820  0.148  0.734
+xgb_weight_10   0.8560-0.0000 [-0.0002,+0.0002] 0.2722  0.0477  0.0447  0.137  0.417  0.943  0.820  0.154  0.745
+xgb_weight_50   0.8560+0.0000 [-0.0002,+0.0003] 0.2713  0.1620  0.0447  0.820  0.154  0.745  0.819  0.154  0.746
+xgb_control_10  0.8556-0.0004 [-0.0006,-0.0001] 0.2720  0.0447  0.0447  0.038  0.563  0.946  0.831  0.150  0.735
+xgb_control_50  0.8519-0.0041 [-0.0047,-0.0035] 0.2616  0.0451  0.0451  0.043  0.521  0.946  0.821  0.151  0.739
+setting            ROC               dROC [CI]     PR   Brier    BrPC  rec.5  pre.5  acc.5   recY   preY   accY
+lr_natural      0.8529                     ref 0.2661  0.0450  0.0450  0.057  0.503  0.946  0.838  0.145  0.722
+lr_rus_10       0.8529+0.0000 [-0.0001,+0.0001] 0.2661  0.0483  0.0451  0.160  0.392  0.941  0.836  0.146  0.725
+lr_rus_50       0.8523-0.0006 [-0.0009,-0.0003] 0.2621  0.1624  0.0456  0.795  0.157  0.757  0.840  0.145  0.721
+lr_smote_10     0.8516-0.0013 [-0.0016,-0.0010] 0.2635  0.0486  0.0452  0.162  0.387  0.940  0.838  0.145  0.722
+lr_smote_50     0.8490-0.0039 [-0.0044,-0.0034] 0.2582  0.1595  0.0459  0.786  0.158  0.760  0.823  0.148  0.732
+lr_weight_10    0.8530+0.0001 [+0.0001,+0.0002] 0.2661  0.0483  0.0450  0.160  0.393  0.941  0.829  0.148  0.731
+lr_weight_50    0.8531+0.0002 [+0.0001,+0.0004] 0.2652  0.1613  0.0454  0.794  0.158  0.759  0.820  0.152  0.741
+lr_control_10   0.8523-0.0006 [-0.0008,-0.0004] 0.2656  0.0451  0.0451  0.057  0.503  0.946  0.840  0.144  0.721
+lr_control_50   0.8477-0.0052 [-0.0058,-0.0045] 0.2576  0.0455  0.0455  0.065  0.483  0.945  0.813  0.149  0.737
+
+=== 2. What not to do (threshold 0.5; inflation vs reference) ===
+                                               eval_prevalence  roc_auc  pr_auc  accuracy  precision  infl_roc_auc  infl_pr_auc  infl_accuracy  infl_precision
+protocol                                                                                                                                                      
+Honest protocol (natural prevalence)                    0.0544   0.8560  0.2713    0.7449     0.1540           NaN          NaN            NaN             NaN
+(i) honest model, test folds rebalanced 50/50           0.5000   0.8553  0.8356    0.7791     0.7580       -0.0007       0.5643         0.0341          0.6040
+Reference: SMOTE 50% inside the folds                   0.0544   0.8477  0.2515    0.9452     0.4715           NaN          NaN            NaN             NaN
+(ii) SMOTE on all data before splitting                 0.5000   0.9909  0.9928    0.9679     0.9962        0.1432       0.7413         0.0227          0.5247
+(iii) leakage feature CVDCRHD4 added                    0.0544   0.8931  0.4223    0.8218     0.2050        0.0371       0.1509         0.0768          0.0510
+
+=== 3. Tiers (OOF, 95% CI) and paired deltas ===
+xgb_DEMO       PR 0.1291 [0.1260, 0.1323] | ROC 0.7470 [0.7438, 0.7503]
+xgb_CLINICAL   PR 0.2652 [0.2590, 0.2714] | ROC 0.8530 [0.8506, 0.8553]
+xgb_SOCIAL     PR 0.1777 [0.1735, 0.1818] | ROC 0.8015 [0.7987, 0.8042]
+xgb_COMBINED   PR 0.2713 [0.2652, 0.2774] | ROC 0.8560 [0.8538, 0.8585]
+lr_DEMO        PR 0.1291 [0.1260, 0.1323] | ROC 0.7457 [0.7426, 0.7490]
+lr_CLINICAL    PR 0.2589 [0.2531, 0.2650] | ROC 0.8496 [0.8471, 0.8520]
+lr_SOCIAL      PR 0.1741 [0.1702, 0.1783] | ROC 0.7995 [0.7968, 0.8022]
+lr_COMBINED    PR 0.2652 [0.2593, 0.2711] | ROC 0.8532 [0.8507, 0.8555]
+xgb_COMBINED − xgb_CLINICAL: pr_auc +0.0061 [+0.0041, +0.0078] | roc_auc +0.0031 [+0.0026, +0.0036]
+xgb_SOCIAL − xgb_DEMO: pr_auc +0.0486 [+0.0453, +0.0519] | roc_auc +0.0545 [+0.0519, +0.0567]
+xgb_CLINICAL − xgb_DEMO: pr_auc +0.1361 [+0.1308, +0.1420] | roc_auc +0.1059 [+0.1030, +0.1089]
+xgb_COMBINED − xgb_SOCIAL: pr_auc +0.0936 [+0.0888, +0.0986] | roc_auc +0.0546 [+0.0525, +0.0566]
+lr_COMBINED − lr_CLINICAL: pr_auc +0.0063 [+0.0047, +0.0079] | roc_auc +0.0036 [+0.0030, +0.0041]
+lr_SOCIAL − lr_DEMO: pr_auc +0.0450 [+0.0419, +0.0485] | roc_auc +0.0538 [+0.0513, +0.0562]
+lr_CLINICAL − lr_DEMO: pr_auc +0.1298 [+0.1246, +0.1355] | roc_auc +0.1039 [+0.1010, +0.1068]
+lr_COMBINED − lr_SOCIAL: pr_auc +0.0911 [+0.0866, +0.0955] | roc_auc +0.0537 [+0.0518, +0.0557]
+
+=== 4. SDOH sensitivity (sdoh_module == 1, XGBoost) ===
+n=180,531; pr_auc: +0.0011 [-0.0005, +0.0027]; roc_auc: +0.0003 [-0.0000, +0.0008]
+
+=== 4b. Leave-one-group-out (without group − full COMBINED) ===
+SDOH                     n=10 | dPR +0.0002 [-0.0006, +0.0011] | dROC +0.0001 [-0.0001, +0.0003]
+Functional limitations   n= 7 | dPR -0.0000 [-0.0011, +0.0009] | dROC -0.0005 [-0.0008, -0.0002]
+Socioeconomic            n= 8 | dPR -0.0018 [-0.0031, -0.0005] | dROC -0.0010 [-0.0014, -0.0006]
+Lifestyle                n= 5 | dPR -0.0023 [-0.0037, -0.0010] | dROC -0.0016 [-0.0020, -0.0012]
+Healthcare access        n= 4 | dPR -0.0025 [-0.0039, -0.0011] | dROC -0.0018 [-0.0022, -0.0014]
+Health status            n= 4 | dPR -0.0106 [-0.0125, -0.0086] | dROC -0.0047 [-0.0053, -0.0040]
+Comorbidities            n=13 | dPR -0.0574 [-0.0617, -0.0532] | dROC -0.0279 [-0.0292, -0.0264]
+
+=== 5. Feature-count ablation (XGBoost, SHAP ranking inside folds) ===
+k= 5 PR 0.2194 [0.2143, 0.2245] (80.9% of full) | ROC 0.8317 [0.8292, 0.8343]
+k=10 PR 0.2621 [0.2563, 0.2681] (96.6% of full) | ROC 0.8511 [0.8487, 0.8535]
+k=15 PR 0.2661 [0.2603, 0.2720] (98.1% of full) | ROC 0.8542 [0.8520, 0.8565]
+k=20 PR 0.2694 [0.2634, 0.2755] (99.3% of full) | ROC 0.8555 [0.8532, 0.8578]
+k=30 PR 0.2712 [0.2652, 0.2773] (100.0% of full) | ROC 0.8559 [0.8537, 0.8582]
+k=54 PR 0.2713 [0.2652, 0.2774] (100.0% of full) | ROC 0.8560 [0.8538, 0.8585]
+compact k = 10; top 15 (folds in top 15): chol_status(5), _AGEG5YR(5), is_female(5), GENHLTH(5), _SMOKER3(5), bp_status(5), CVDSTRK3(5), EMPLOY1(5), n_comorbidities(5), PERSDOC3(5), bp_treated(5), any_functional_limitation(5), EDUCA(5), INCOME3(5), DRNKANY6(4)
+
+=== 6. Temporal validation (COMMON XGBoost) ===
+test_2023                n= 86,151 ROC 0.8439 [0.8391, 0.8490] | PR 0.2536 | prev 0.0544 | lift 4.66 [4.46, 4.86] | BrierPC 0.0453 | CITL -0.0011 (O/E 1.021)
+all_2024                 n=454,555 ROC 0.8399 [0.8379, 0.8421] | PR 0.2682 | prev 0.0587 | lift 4.57 [4.49, 4.66] | BrierPC 0.0484 | CITL -0.0034 (O/E 1.062)
+test_2023_common_states  n= 85,004 ROC 0.8432 [0.8381, 0.8483] | PR 0.2519 | prev 0.0541 | lift 4.65 [4.45, 4.87] | BrierPC 0.0451 | CITL -0.0010 (O/E 1.018)
+2024_common_states       n=443,667 ROC 0.8397 [0.8375, 0.8419] | PR 0.2660 | prev 0.0582 | lift 4.57 [4.48, 4.66] | BrierPC 0.0481 | CITL -0.0033 (O/E 1.060)
+test_2023 − all_2024 roc_auc: +0.0039 [-0.0013, +0.0095]
+test_2023 − all_2024 pr_auc: -0.0146 [-0.0270, -0.0015]
+test_2023 − all_2024 pr_lift: +0.0869 [-0.1166, +0.3044]
+test_2023 − all_2024 brier_pc: -0.0030 [-0.0043, -0.0018]
+test_2023 − all_2024 citl: +0.0023 [+0.0008, +0.0038]
+test_2023_common_states − 2024_common_states roc_auc: +0.0035 [-0.0020, +0.0091]
+test_2023_common_states − 2024_common_states pr_auc: -0.0141 [-0.0271, +0.0004]
+test_2023_common_states − 2024_common_states pr_lift: +0.0851 [-0.1259, +0.3055]
+test_2023_common_states − 2024_common_states brier_pc: -0.0029 [-0.0042, -0.0016]
+test_2023_common_states − 2024_common_states citl: +0.0023 [+0.0007, +0.0039]
+COMBINED − COMMON on 2023 test: pr_auc +0.0170 [+0.0129, +0.0211]; roc_auc +0.0162 [+0.0141, +0.0185]
+top PSI: ECIGNOW2 0.014, DRNKANY6 0.010, _RFBING6 0.008, is_rural 0.007, _SMOKER3 0.005
+
+=== 7. Hypotheses ===
+H1: ΔPR-AUC = +0.0061 [+0.0041, +0.0078] | CI > 0 -> SUPPORTED
+H2: ΔROC-AUC = +0.0545 [+0.0519, +0.0567] | CI > +0.02 -> SUPPORTED
+H3: ΔPR-AUC = +0.0077 [+0.0040, +0.0113] | CI > 0 -> SUPPORTED
+H4: ΔROC-AUC (worst: xgb_smote_50) = -0.0083 [-0.0092, -0.0074] | |CI| < 0.01; recall@0.5 range = 0.79 (≥ 0.20) -> SUPPORTED
+H5: PR-AUC inflation, min of (i), (ii) = +0.5643 (no CI) | (i) +0.564, (ii) +0.741, both > 0 -> SUPPORTED
+H6: ROC-AUC(test) − ROC-AUC(2024) = +0.0039 [-0.0013, +0.0095] | CI < 0.02 -> SUPPORTED
+H7: PR-AUC(k=15) / PR-AUC(all) = +0.9807 [+0.9746, +0.9864] | CI ≥ 0.95 (compact k = 10) -> SUPPORTED
+

@@ -1,0 +1,35 @@
+model,parameter,type,low,high,log_scale,fixed_value
+Random forest,n_estimators,int,200.0,500.0,False,
+Random forest,max_depth,int,6.0,24.0,False,
+Random forest,min_samples_leaf,int,5.0,200.0,True,
+Random forest,max_features,float,0.1,0.7,False,
+Random forest,class_weight,fixed,,,,balanced_subsample
+Random forest,max_samples,fixed,,,,0.3
+Random forest,n_jobs,fixed,,,,-1
+Random forest,random_state,fixed,,,,42
+XGBoost,n_estimators,int,100.0,1000.0,False,
+XGBoost,learning_rate,float,0.01,0.3,True,
+XGBoost,max_depth,int,3.0,10.0,False,
+XGBoost,min_child_weight,float,1.0,50.0,True,
+XGBoost,subsample,float,0.5,1.0,False,
+XGBoost,colsample_bytree,float,0.4,1.0,False,
+XGBoost,reg_lambda,float,0.001,10.0,True,
+XGBoost,reg_alpha,float,0.001,10.0,True,
+XGBoost,tree_method,fixed,,,,hist
+XGBoost,eval_metric,fixed,,,,logloss
+XGBoost,n_jobs,fixed,,,,-1
+XGBoost,random_state,fixed,,,,42
+XGBoost,scale_pos_weight,fixed,,,,n_neg / n_pos
+LightGBM,n_estimators,int,100.0,1000.0,False,
+LightGBM,learning_rate,float,0.01,0.3,True,
+LightGBM,num_leaves,int,15.0,255.0,True,
+LightGBM,min_child_samples,int,10.0,300.0,True,
+LightGBM,subsample,float,0.5,1.0,False,
+LightGBM,colsample_bytree,float,0.4,1.0,False,
+LightGBM,reg_lambda,float,0.001,10.0,True,
+LightGBM,reg_alpha,float,0.001,10.0,True,
+LightGBM,subsample_freq,fixed,,,,1
+LightGBM,n_jobs,fixed,,,,-1
+LightGBM,random_state,fixed,,,,42
+LightGBM,verbose,fixed,,,,-1
+LightGBM,scale_pos_weight,fixed,,,,n_neg / n_pos

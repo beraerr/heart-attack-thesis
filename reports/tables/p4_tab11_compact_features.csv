@@ -1,0 +1,11 @@
+rank,feature,mean_abs_shap_train,group
+1,chol_status,0.50454426,comorbidity
+2,_AGEG5YR,0.4682796,demo
+3,is_female,0.31405944,demo
+4,GENHLTH,0.28960213,health_status
+5,bp_status,0.18939373,comorbidity
+6,_SMOKER3,0.16672479,lifestyle
+7,CVDSTRK3,0.14444236,comorbidity
+8,EMPLOY1,0.1431096,ses
+9,n_comorbidities,0.13377008,comorbidity
+10,PERSDOC3,0.1216428,access

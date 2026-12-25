@@ -1,0 +1,7 @@
+Model,Key params,ROC-AUC [95% CI],PR-AUC [95% CI],Recall,Specificity,F1,Bal.Acc,Accuracy,Brier,Brier (prior-corrected),Train time,Notes
+Dummy (prior),"strategy=""prior""","0.500 [0.500, 0.500]","0.054 [0.053, 0.056]",0.0,1.0,0.0,0.5,0.946,0.0515,0.0515,0 s,majority class: never predicts MI; accuracy = 1 - prevalence; pi_s = 0.054
+Logistic regression,"L2, C=1.0, lbfgs","0.857 [0.852, 0.861]","0.263 [0.250, 0.275]",0.833,0.738,0.261,0.786,0.743,0.1608,0.0454,14 s,"Phase 2 baseline; impute + indicators, scale, one-hot; pi_s = 0.500"
+Random forest,"n_estimators=291, max_depth=15, min_samples_leaf=23, max_features=0.275","0.858 [0.853, 0.863]","0.260 [0.248, 0.273]",0.849,0.722,0.254,0.785,0.729,0.1087,0.0466,76 s,native NaN; 30% rows per tree; pi_s = 0.500
+XGBoost,"n_estimators=173, learning_rate=0.0686, max_depth=3, min_child_weight=34.4","0.860 [0.855, 0.865]","0.271 [0.258, 0.283]",0.832,0.743,0.264,0.787,0.747,0.1617,0.0446,5 s,native NaN; hist; pi_s = 0.500
+LightGBM,"n_estimators=437, learning_rate=0.0161, num_leaves=23, min_child_samples=117","0.861 [0.857, 0.866]","0.269 [0.256, 0.282]",0.84,0.733,0.26,0.787,0.739,0.1614,0.0447,11 s,native NaN; leaf-wise growth; pi_s = 0.500
+Soft-voting ensemble,mean of LightGBM + XGBoost,"0.861 [0.856, 0.866]","0.271 [0.257, 0.283]",0.844,0.732,0.259,0.788,0.738,0.1613,0.0446,16 s,members chosen on OOF PR-AUC; pi_s = 0.500

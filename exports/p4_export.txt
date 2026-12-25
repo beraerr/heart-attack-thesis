@@ -1,0 +1,113 @@
+EXPORT FOR REVIEW — Phase 4 (error analysis, interpretation, decision curves)
+
+== 1. Confusion matrices (test) ==
+Youden J       t=0.5016 TP 3,900 FP 20,969 FN 790 TN 60,492 | recall 0.832 FPR 0.257 PPV 0.157 NPV 0.987
+recall ≥ 0.80  t=0.5232 TP 3,821 FP 19,722 FN 869 TN 61,739 | recall 0.815 FPR 0.242 PPV 0.162 NPV 0.986
+
+== 2. Quadrant profile, Youden (levels with max |diff to TP| >= 10 pp; share %: TP / FP / FN / TN) ==
+Age group     18–44             2.3   2.2  17.3  41.0
+Age group     45–54             5.8   6.2  14.7  16.3
+Age group     65–74            31.4  32.3  27.7  16.0
+Age group     75+              41.0  38.8  16.5   7.7
+Sex           Male             66.4  58.0  43.3  41.8
+Sex           Female           33.6  42.0  56.7  58.2
+GENHLTH       Excellent         2.2   3.2  13.2  19.4
+GENHLTH       Very good        12.2  16.9  33.3  39.8
+GENHLTH       Fair             33.0  29.0  12.5   8.0
+GENHLTH       Poor             19.3  11.8   2.2   1.1
+n_comorbiditie0                 8.1  11.1  30.8  49.0
+n_comorbiditie1                20.3  25.5  37.0  31.7
+n_comorbiditie2                25.3  27.3  20.5  13.7
+n_comorbiditie3+               46.3  36.1  11.8   5.6
+
+== 3. Subgroup FNR / FPR with 95% Wilson CI (Youden) ==
+Age group    18–44           n=25,509 FNR 0.601 [0.536,0.662] FPR 0.018 [0.017,0.020]
+Age group    45–54           n=11,496 FNR 0.338 [0.290,0.390] FPR 0.116 [0.111,0.123]
+Age group    55–64           n=15,223 FNR 0.198 [0.173,0.225] FPR 0.280 [0.273,0.287]
+Age group    65–74           n=17,884 FNR 0.152 [0.134,0.171] FPR 0.413 [0.405,0.420]
+Age group    75+             n=14,516 FNR 0.075 [0.064,0.089] FPR 0.637 [0.628,0.645]
+Sex          Male            n=40,374 FNR 0.117 [0.106,0.129] FPR 0.325 [0.320,0.329]
+Sex          Female          n=45,777 FNR 0.255 [0.235,0.276] FPR 0.200 [0.197,0.204]
+Income       <$25k           n= 9,868 FNR 0.073 [0.058,0.091] FPR 0.453 [0.442,0.463]
+Income       $25–50k         n=17,024 FNR 0.141 [0.122,0.162] FPR 0.334 [0.327,0.342]
+Income       $50–100k        n=21,466 FNR 0.229 [0.204,0.256] FPR 0.224 [0.218,0.229]
+Income       ≥$100k          n=20,616 FNR 0.291 [0.256,0.329] FPR 0.131 [0.126,0.135]
+Education    < High school   n= 4,935 FNR 0.111 [0.086,0.143] FPR 0.392 [0.377,0.406]
+Education    High school     n=21,447 FNR 0.136 [0.119,0.155] FPR 0.320 [0.314,0.327]
+Education    Some college    n=22,521 FNR 0.171 [0.152,0.191] FPR 0.289 [0.283,0.295]
+Education    College graduat n=36,810 FNR 0.218 [0.197,0.240] FPR 0.187 [0.183,0.191]
+Urban/rural  Urban           n=73,312 FNR 0.175 [0.164,0.188] FPR 0.247 [0.244,0.251]
+Urban/rural  Rural           n=11,175 FNR 0.133 [0.111,0.158] FPR 0.324 [0.315,0.333]
+SDOH module  Not asked       n=41,341 FNR 0.163 [0.148,0.179] FPR 0.243 [0.239,0.247]
+SDOH module  Asked           n=44,810 FNR 0.173 [0.159,0.188] FPR 0.271 [0.266,0.275]
+Race/ethnici White           n=62,423 FNR 0.159 [0.148,0.172] FPR 0.273 [0.269,0.276]
+Race/ethnici Black           n= 6,570 FNR 0.179 [0.142,0.224] FPR 0.286 [0.275,0.297]
+Race/ethnici AI/AN           n= 1,347 FNR 0.202 [0.137,0.287] FPR 0.271 [0.247,0.297]
+Race/ethnici Asian           n= 2,383 FNR 0.183 [0.106,0.299] FPR 0.130 [0.117,0.145]
+Race/ethnici NHOPI           n=   436 FNR 0.143 [0.050,0.346] FPR 0.229 [0.191,0.272]
+Race/ethnici Other           n=   649 FNR 0.162 [0.077,0.311] FPR 0.281 [0.247,0.318]
+Race/ethnici Multiracial     n= 1,992 FNR 0.152 [0.094,0.235] FPR 0.218 [0.200,0.237]
+Race/ethnici Hispanic        n= 8,511 FNR 0.259 [0.214,0.310] FPR 0.164 [0.156,0.172]
+
+== 4. Calibration-in-the-large (observed / expected) by age band and sex ==
+18–44: 1.04  45–54: 1.08  55–64: 1.00  65–74: 1.03  75+: 1.01  Male: 1.05  Female: 0.98
+
+== 5. Top 15 mean |SHAP| (10k test sample) ==
+chol_status 0.504 | _AGEG5YR 0.470 | is_female 0.314
+GENHLTH 0.283 | bp_status 0.190 | _SMOKER3 0.167
+CVDSTRK3 0.145 | EMPLOY1 0.143 | n_comorbidities 0.135
+PERSDOC3 0.121 | any_functional_limitation 0.094 | bp_treated 0.081
+EDUCA 0.078 | INCOME3 0.078 | DRNKANY6 0.061
+
+== 6. Rank correlations (n features, Spearman rho, Kendall tau, top-10 overlap) ==
+               pair  n_features  spearman_rho  kendall_tau  top10_overlap
+SHAP vs LR |log OR|          54         0.785        0.614              9
+         SHAP vs MI          54         0.643        0.472              7
+  LR |log OR| vs MI          54         0.420        0.296              6
+
+== 7. Reverse-causality sensitivity (test) ==
+full ROC 0.8601 PR 0.2706 | without treatment/consequence: ROC 0.8420 PR 0.2455
+no_treatment vs full pr_auc: -0.0250 [-0.0302, -0.0201]
+no_treatment vs full roc_auc: -0.0181 [-0.0203, -0.0158]
+
+== 8. Compact model (H7) ==
+features: ['chol_status', '_AGEG5YR', 'is_female', 'GENHLTH', 'bp_status', '_SMOKER3', 'CVDSTRK3', 'EMPLOY1', 'n_comorbidities', 'PERSDOC3']
+compact vs full pr_auc: -0.0082 [-0.0118, -0.0046]
+compact vs full roc_auc: -0.0038 [-0.0050, -0.0028]
+PR-AUC ratio compact/full = 0.970 [0.957, 0.983]; H7 95% rule met: True
+
+== 9. Population what-if (mean change in prior-corrected risk, pp) ==
+smoking: never        -0.744 [-0.755, -0.733] (-14.0%), modified 42%, among modified -1.782
+drinking: none        +0.233 [+0.230, +0.236] (+4.4%), modified 56%, among modified +0.416
+age: one group lower  -0.509 [-0.514, -0.504] (-9.6%), modified 92%, among modified -0.553
+all three             -1.099 [-1.112, -1.085] (-20.6%), modified 97%, among modified -1.135
+
+== 10. Monotonic constraints ==
+monotone ROC 0.8597 PR 0.2683
+monotone vs full pr_auc: -0.0023 [-0.0042, -0.0005]
+monotone vs full roc_auc: -0.0004 [-0.0008, -0.0000]
+monotone vs unconstrained_recoded pr_auc: -0.0023 [-0.0042, -0.0005]
+monotone vs unconstrained_recoded roc_auc: -0.0004 [-0.0008, -0.0000]
+unconstrained_recoded vs full pr_auc: +0.0000 [+0.0000, +0.0000]
+unconstrained_recoded vs full roc_auc: +0.0000 [+0.0000, +0.0000]
+
+== 11. Classical risk-factor models ==
+classical_xgb vs full pr_auc: -0.0792 [-0.0890, -0.0696]
+classical_xgb vs full roc_auc: -0.0389 [-0.0423, -0.0356]
+classical_lr vs full pr_auc: -0.0835 [-0.0930, -0.0739]
+classical_lr vs full roc_auc: -0.0435 [-0.0472, -0.0401]
+
+== 12. Age-stratified performance (final model) ==
+level     n  n_pos  prevalence  roc_auc  roc_auc_lo  roc_auc_hi  pr_auc  pr_auc_lo  pr_auc_hi
+18–44 25509    228       0.009    0.854       0.825       0.879   0.170      0.127      0.230
+45–54 11496    343       0.030    0.874       0.855       0.891   0.222      0.183      0.269
+55–64 15223    885       0.058    0.834       0.820       0.846   0.261      0.235      0.292
+65–74 17884   1443       0.081    0.797       0.785       0.808   0.281      0.260      0.303
+  75+ 14516   1728       0.119    0.756       0.745       0.767   0.290      0.272      0.311
+
+== 13. Net benefit (prior-corrected probabilities) ==
+ threshold  nb_model  nb_all  nb_none  share_flagged
+      0.05    0.0325  0.0047      0.0         0.3064
+      0.10    0.0208 -0.0506      0.0         0.1751
+      0.20    0.0081 -0.1820      0.0         0.0650
+

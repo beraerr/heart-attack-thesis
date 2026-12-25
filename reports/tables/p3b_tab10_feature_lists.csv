@@ -1,0 +1,6 @@
+k,features_consensus
+5,"chol_status, _AGEG5YR, is_female, GENHLTH, _SMOKER3"
+10,"chol_status, _AGEG5YR, is_female, GENHLTH, _SMOKER3, bp_status, CVDSTRK3, EMPLOY1, n_comorbidities, PERSDOC3"
+15,"chol_status, _AGEG5YR, is_female, GENHLTH, _SMOKER3, bp_status, CVDSTRK3, EMPLOY1, n_comorbidities, PERSDOC3, bp_treated, any_functional_limitation, EDUCA, INCOME3, DRNKANY6"
+20,"chol_status, _AGEG5YR, is_female, GENHLTH, _SMOKER3, bp_status, CVDSTRK3, EMPLOY1, n_comorbidities, PERSDOC3, bp_treated, any_functional_limitation, EDUCA, INCOME3, DRNKANY6, diabetes_status, CHCCOPD3, CHCKDNY2, _BMI5, MEDCOST1"
+30,"chol_status, _AGEG5YR, is_female, GENHLTH, _SMOKER3, bp_status, CVDSTRK3, EMPLOY1, n_comorbidities, PERSDOC3, bp_treated, any_functional_limitation, EDUCA, INCOME3, DRNKANY6, diabetes_status, CHCCOPD3, CHCKDNY2, _BMI5, MEDCOST1, MARITAL, is_rural, DIFFWALK, PHYSHLTH, VETERAN3, CHECKUP1, MENTHLTH, RENTHOM1, EMTSUPRT, SDHTRNSP"
